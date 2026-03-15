@@ -1,0 +1,6 @@
+@StockBreak_HostAddress = http://localhost:5069
+
+GET {{StockBreak_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

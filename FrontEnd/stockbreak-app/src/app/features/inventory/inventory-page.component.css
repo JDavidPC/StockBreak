@@ -1,0 +1,244 @@
+:host {
+  display: block;
+}
+
+.inventory-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  color: #1b2a41;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #0f1f37;
+}
+
+.page-header p {
+  margin-top: 0.35rem;
+  color: #3f4f63;
+}
+
+.toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1200;
+  width: min(420px, calc(100vw - 2rem));
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  box-shadow: 0 12px 26px rgba(13, 22, 38, 0.2);
+}
+
+.toast.success {
+  background: #e5f6ec;
+  color: #0f5a31;
+  border-color: #9ad2ae;
+}
+
+.toast.error {
+  background: #fde9e7;
+  color: #8a1f17;
+  border-color: #f1b3ad;
+}
+
+.toast-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.1rem 0.2rem;
+  cursor: pointer;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.search-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 260px;
+}
+
+.search-group input,
+.replenish-modal input {
+  padding: 0.55rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid #b2bfd2;
+  font: inherit;
+}
+
+.actions,
+.panel-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+button {
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  border: none;
+  background: #1c6cd5;
+  color: #fff;
+  cursor: pointer;
+}
+
+button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.ghost {
+  background: #e9eef8;
+  color: #1b2a41;
+}
+
+.replenish-btn {
+  background: #1f8a3b;
+}
+
+.replenish-btn.low-stock {
+  background: #c62828;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #d4dbea;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.7rem;
+  border-bottom: 1px solid #eef2fb;
+}
+
+th {
+  background: #f4f7ff;
+  color: #1f3658;
+}
+
+.critical-row {
+  background: #fff5f0;
+}
+
+.product-name {
+  margin-right: 0.4rem;
+  font-weight: 600;
+}
+
+.critical-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  background: #d72612;
+  color: white;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.empty,
+.loading {
+  text-align: center;
+  color: #4f5f79;
+}
+
+.replenish-modal,
+.last-order {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #d4dbea;
+  border-radius: 10px;
+  background: #fbfcff;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 22, 38, 0.45);
+  padding: 1rem;
+}
+
+.replenish-modal {
+  width: min(420px, 100%);
+  margin-top: 0;
+  padding: 1.4rem;
+  display: grid;
+  gap: 0.9rem;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(13, 22, 38, 0.25);
+}
+
+.replenish-modal h2 {
+  margin: 0;
+}
+
+.modal-product {
+  margin: 0;
+  color: #364a67;
+}
+
+.modal-field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.modal-field label {
+  font-weight: 600;
+  color: #21324a;
+}
+
+.replenish-modal input {
+  width: 100%;
+}
+
+.panel-actions {
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.panel-actions button {
+  min-width: 92px;
+}
+
+@media (max-width: 640px) {
+  .actions,
+  .panel-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .replenish-modal {
+    width: 100%;
+  }
+}

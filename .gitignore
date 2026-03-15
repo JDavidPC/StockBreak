@@ -1,0 +1,22 @@
+# .NET build artifacts
+**/bin/
+**/obj/
+
+# Logs and user-specific files
+*.log
+*.user
+*.suo
+
+# Rider / VS / VS Code
+.vs/
+.idea/
+.vscode/
+
+# Node and frontend generated files
+**/node_modules/
+**/dist/
+**/.angular/cache/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,109 @@
+<section class="inventory-shell">
+  <header class="page-header">
+    <h1>StockBreak - Inventario</h1>
+    <p>Monitorea stock crítico y genera órdenes de reposición.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="search-group">
+      <label for="search">Buscar por nombre</label>
+      <input
+        id="search"
+        type="text"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+        placeholder="Ej: Tenis, Hoodie, Jeans"
+      />
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="loadInventory()" [disabled]="loading()">Todos</button>
+      <button type="button" (click)="loadLowStock()" [disabled]="loadingLowStock()">Sólo críticos</button>
+      <button type="button" class="ghost" (click)="clearFilter()">Limpiar filtro</button>
+    </div>
+  </div>
+
+  <div class="table-wrap" *ngIf="!loading(); else loadingTemplate">
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Categoria</th>
+          <th>Precio</th>
+          <th>Stock actual</th>
+          <th>Stock minimo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filteredItems()" [class.critical-row]="isCritical(item)">
+          <td>
+            <span class="product-name">{{ item.nombre }}</span>
+            <span class="critical-badge" *ngIf="isCritical(item)" title="Stock critico">!</span>
+          </td>
+          <td>{{ item.categoriaNombre }}</td>
+          <td>{{ item.precio | currency:'USD':'symbol':'1.2-2' }}</td>
+          <td>{{ item.stockActual }}</td>
+          <td>{{ item.stockMinimo }}</td>
+          <td>
+            <button
+              type="button"
+              class="replenish-btn"
+              [class.low-stock]="isCritical(item)"
+              (click)="openReplenish(item.id)"
+            >
+              Reponer
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredItems().length === 0">
+          <td colspan="6" class="empty">No hay productos para mostrar con el filtro actual.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #loadingTemplate>
+    <div class="loading">Cargando inventario...</div>
+  </ng-template>
+
+  <div class="modal-backdrop" *ngIf="selectedProductId() as productId" (click)="closeReplenish()">
+    <aside class="replenish-modal" role="dialog" aria-modal="true" aria-labelledby="replenish-title" (click)="$event.stopPropagation()">
+      <h2 id="replenish-title">Reposición</h2>
+      <p class="modal-product">Producto seleccionado: <strong>{{ productId }}</strong></p>
+
+      <div class="modal-field">
+        <label for="cantidad">Cantidad</label>
+        <input
+          id="cantidad"
+          type="number"
+          min="1"
+          [ngModel]="cantidad()"
+          (ngModelChange)="cantidad.set(+$event)"
+        />
+      </div>
+
+      <div class="panel-actions">
+        <button type="button" (click)="submitOrder()" [disabled]="submittingOrder()">
+          {{ submittingOrder() ? 'Confirmando...' : 'Confirmar' }}
+        </button>
+        <button type="button" class="ghost" (click)="closeReplenish()" [disabled]="submittingOrder()">Cancelar</button>
+      </div>
+    </aside>
+  </div>
+
+  <section class="last-order" *ngIf="lastOrder() as order">
+    <h3>Última orden creada</h3>
+    <p>
+      Orden #{{ order.id }} | Producto: {{ order.productoId }} | Cantidad: {{ order.cantidad }} |
+      Fecha: {{ order.fechaSolicitud | date:'short' }} | Estado: {{ order.estado }}
+    </p>
+  </section>
+
+  <div class="toast-container" *ngIf="feedback() as notice">
+    <div class="toast" [class.error]="notice.type === 'error'" [class.success]="notice.type === 'success'" role="status" aria-live="polite">
+      <span>{{ notice.message }}</span>
+      <button type="button" class="toast-close" (click)="dismissToast()" aria-label="Cerrar notificacion">x</button>
+    </div>
+  </div>
+</section>
